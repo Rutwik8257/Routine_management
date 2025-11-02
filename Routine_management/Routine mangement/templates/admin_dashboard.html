@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin Dashboard</title>
+
+<style>
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Background */
+body {
+  background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  color: #333;
+}
+
+/* Container Card */
+.container {
+  background: #ffffff;
+  width: 100%;
+  max-width: 850px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  position: relative;
+  animation: fadeIn 0.5s ease;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: #2d3436;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* Logout Button (POST Form) */
+.logout-btn {
+  background: linear-gradient(90deg, #ff7675, #d63031);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: linear-gradient(90deg, #d63031, #ff7675);
+  transform: translateY(-2px);
+}
+
+/* Section Titles */
+h3 {
+  color: #0984e3;
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 40px;
+  margin-bottom: 10px;
+  border-left: 5px solid #74b9ff;
+  padding-left: 10px;
+}
+
+/* Form Styling */
+form {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  margin-top: 10px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+  border-color: #0984e3;
+  outline: none;
+  box-shadow: 0 0 6px rgba(9, 132, 227, 0.4);
+}
+
+/* Submit Buttons */
+button {
+  background: #0984e3;
+  color: white;
+  border: none;
+  font-weight: 600;
+  margin-top: 15px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: #74b9ff;
+  transform: translateY(-2px);
+}
+
+/* Subjects List */
+ul {
+  list-style: none;
+  margin-top: 15px;
+}
+
+ul li {
+  background: #ecf0f1;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s ease-in-out;
+}
+
+ul li:hover {
+  background: #dfe6e9;
+  transform: scale(1.02);
+}
+
+/* Generate Timetable Button */
+a.generate-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(90deg, #00b894, #00cec9);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-top: 25px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+a.generate-btn:hover {
+  background: linear-gradient(90deg, #00cec9, #00b894);
+  transform: translateY(-2px);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 25px;
+  }
+  h2 {
+    font-size: 26px;
+  }
+  h3 {
+    font-size: 18px;
+  }
+  .logout-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <!-- Header with Logout -->
+  <div class="header">
+    <h2>Admin Dashboard</h2>
+    <!-- Secure POST Logout -->
+<form action="/logout" method="post" style="margin:0;">
+  <button type="submit" class="logout-btn">Logout</button>
+</form>
+
+
+
+  </div>
+
+  <!-- Add Teacher -->
+  <h3>Add Teacher</h3>
+  <form method="post" action="/add_teacher">
+    <input name="username" placeholder="Username" required>
+    <input name="password" placeholder="Password" required>
+    <button type="submit">Add Teacher</button>
+  </form>
+
+  <!-- Add Room -->
+  <h3>Add Room</h3>
+  <form method="post" action="/add_room">
+    <input name="room_number" placeholder="Room Number" required>
+    <button type="submit">Add Room</button>
+  </form>
+
+  <!-- Add Subject -->
+  <h3>Add Subject</h3>
+  <form method="post" action="/add_subject">
+    <input name="name" placeholder="Subject Name" required>
+    <select name="teacher_id" required>
+      {% for t in teachers %}
+      <option value="{{ t.id }}">{{ t.username }}</option>
+      {% endfor %}
+    </select>
+    <input name="semester" placeholder="Semester" required>
+    <input name="hours_per_week" type="number" min="1" placeholder="Hours/Week" required>
+    <button type="submit">Add Subject</button>
+  </form>
+
+  <!-- Existing Subjects -->
+  <h3>Existing Subjects</h3>
+  <ul>
+    {% for s in subjects %}
+    <li>
+      {{ s.name }} - {{ s.semester }} - {{ s.hours_per_week }} hrs
+      <span>Teacher ID: {{ s.teacher_id }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <!-- Generate Timetable -->
+  <a href="/generate_timetable" class="generate-btn">Generate Timetable</a>
+</div>
+</body>
+</html>
